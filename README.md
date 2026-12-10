@@ -12,6 +12,8 @@ Tested with SugarCube 2.37.3, SugarCube 2.36.1 and Harlowe 3.3.9.
 
 ## Install (developer mode)
 
+> **Load the `src` folder, not the repository root.** The extension's `manifest.json` lives in `src/`.
+
 **Chrome / Edge**
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and pick the `src` folder.
