@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Twine Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="title">
+      <strong id="story">Twine Manager</strong>
+      <span id="engine" class="muted"></span>
+    </div>
+    <div class="header-actions">
+      <select id="frame" hidden title="Game frame"></select>
+      <button id="refresh" title="Read the variables again">Refresh</button>
+      <button id="open-tab" title="Open in a tab so it stays open while you play">Pop out</button>
+    </div>
+  </header>
+
+  <div id="status" class="status" hidden></div>
+
+  <main id="main" hidden>
+    <nav class="tabs">
+      <button data-tab="vars" class="active">Variables</button>
+      <button data-tab="saves">Saves</button>
+    </nav>
+
+    <section id="tab-vars" class="tab">
+      <div class="toolbar">
+        <select id="source" hidden title="Which save data to edit"></select>
+        <input id="filter" type="search" placeholder="Filter variables…" autocomplete="off">
+        <label id="rerender-wrap" class="check" title="Runs Engine.show() after each edit. Passage code runs again, so anything the passage does on load (like adding gold) happens again.">
+          <input id="rerender" type="checkbox"> Re-render after edit
+        </label>
+        <button id="rerender-now" title="Show the current passage again with the new values">Re-render now</button>
+      </div>
+      <div id="harlowe-note" class="note" hidden>Harlowe keeps its variables private, so Twine Manager edits its save data. Edit <b>Current game</b> and press <b>Reload game</b> to apply, or edit a save slot and load it in the game. Don't take a turn in between, or the game overwrites your edit.</div>
+      <div id="vars" class="vars"></div>
+      <details id="temp-wrap" class="temp">
+        <summary>Temporary variables (_name)</summary>
+        <div id="temp" class="vars"></div>
+      </details>
+      <form id="add-var" class="add">
+        <input id="add-name" placeholder="New variable name" required>
+        <input id="add-value" placeholder='Value as JSON, e.g. 10, "text", true, [1,2]' required>
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section id="tab-saves" class="tab" hidden>
+      <div class="card">
+        <h3>Export</h3>
+        <p id="export-help" class="muted"></p>
+        <div class="row">
+          <button id="export">Download save file</button>
+          <button id="export-copy">Copy to clipboard</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Import</h3>
+        <p id="import-help" class="muted"></p>
+        <div class="row">
+          <input id="import-file" type="file">
+        </div>
+        <textarea id="import-text" rows="3" placeholder="…or paste save text here"></textarea>
+        <div class="row"><button id="import">Import pasted text</button></div>
+      </div>
+      <div class="card">
+        <h3>Saves stored in the browser</h3>
+        <div id="slots"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="page-api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

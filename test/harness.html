@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><body style="margin:0;display:flex;gap:8px;background:#ccc">
+<iframe id="game" style="width:700px;height:700px;border:0;background:#fff"></iframe>
+<iframe id="popup" style="width:460px;height:700px;border:0;background:#fff"></iframe>
+<script>
+const q = new URLSearchParams(location.search);
+const g = document.getElementById('game');
+g.src = q.get('game');
+g.onload = () => setTimeout(() => { document.getElementById('popup').src = '/popup-test.html'; }, 800);
+</script></body></html>

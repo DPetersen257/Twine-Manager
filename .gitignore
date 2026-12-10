@@ -1,0 +1,34 @@
+# Build output and dependencies
+dist/
+node_modules/
+*.zip
+*.xpi
+*.crx
+*.pem
+
+# Generated test games (built by test/build-games.mjs)
+test/www/
+
+# Game saves and exports: never commit real save data
+*.save
+*.harlowe-saves.json
+
+# Real games used for local testing
+games/
+*.html
+!src/*.html
+!test/harness.html
+
+# Secrets and local config
+.env
+.env.*
+*.key
+.claude/settings.local.json
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
